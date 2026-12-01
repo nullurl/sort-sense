@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SortSense — Which bin does it go in?</title>
+<meta name="description" content="SortSense is a free waste-sorting assistant: look up 90+ common household items, learn why each one goes in recycling, compost, trash, or hazardous waste — and test yourself with a quiz.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <h1>♻ SortSense</h1>
+    <p class="tagline">Which bin does it go in? Look it up before you throw it away.</p>
+    <p class="hero-sub">One wrong item can contaminate a whole truckload of recycling. SortSense gives you a quick, honest answer for everyday household waste — and explains <em>why</em>.</p>
+    <div class="stats" aria-label="Database stats">
+      <span><strong id="stat-total">–</strong> items</span>
+      <span><strong id="stat-recycle">–</strong> recycle</span>
+      <span><strong id="stat-compost">–</strong> compost</span>
+      <span><strong id="stat-trash">–</strong> trash</span>
+      <span><strong id="stat-hazardous">–</strong> hazardous</span>
+      <span><strong id="stat-check">–</strong> vary by city ⚠</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Quiz -->
+  <section class="quiz" aria-label="Quiz">
+    <div class="quiz-head">
+      <h2>🧠 Which bin? — Quiz</h2>
+      <p id="best-score" class="muted">Best quiz score: 0 / 10</p>
+    </div>
+    <div id="quiz-intro">
+      <p>Ten random items, four bins. See how well you really sort — most people get the tricky ones wrong.</p>
+      <button id="quiz-start" class="btn primary">Start quiz</button>
+    </div>
+    <div id="quiz-play" hidden>
+      <p id="quiz-progress" class="muted"></p>
+      <p class="quiz-q">Where does this go?</p>
+      <p id="quiz-item" class="quiz-item"></p>
+      <div id="quiz-options" class="quiz-options"></div>
+      <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+      <button id="quiz-next" class="btn primary" hidden>Next →</button>
+    </div>
+    <div id="quiz-result" hidden>
+      <p class="quiz-score-line">Your score: <strong id="quiz-score"></strong></p>
+      <p id="quiz-best" class="muted"></p>
+      <p id="quiz-summary"></p>
+      <button id="quiz-restart" class="btn primary">Play again</button>
+    </div>
+  </section>
+
+  <!-- Browse -->
+  <section class="browse" aria-label="Browse items">
+    <h2>🔍 Look up an item</h2>
+    <input id="search" type="search" placeholder="Search — try &quot;pizza box&quot;, &quot;battery&quot;, &quot;coffee cup&quot;…" aria-label="Search items" autocomplete="off">
+    <div id="filters" class="filters" role="group" aria-label="Filter by category">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="recycle">♻ Recycle</button>
+      <button class="chip" data-cat="compost">🌱 Compost</button>
+      <button class="chip" data-cat="trash">🗑 Trash</button>
+      <button class="chip" data-cat="hazardous">☣ Hazardous</button>
+    </div>
+    <label class="check-toggle"><input type="checkbox" id="check-only"> Only show items that vary by city (⚠ check local rules)</label>
+    <p id="result-count" class="muted"></p>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- Recently viewed -->
+  <section class="recent" aria-label="Recently viewed">
+    <h2>🕒 Recently viewed</h2>
+    <div id="recent-list"></div>
+  </section>
+
+  <!-- Why it matters -->
+  <section class="why" aria-label="Why this matters">
+    <h2>Why sorting matters</h2>
+    <p>Contamination is the quiet killer of recycling: a greasy pizza box, a plastic bag, or a lithium battery in the wrong stream can send an entire truckload to landfill — or start a fire at a sorting facility. Most sorting mistakes are not laziness; they are guesswork. SortSense replaces the guess with a one-line reason, so the rule sticks.</p>
+    <ul>
+      <li><strong>Recycle:</strong> clean paper, glass, metal, and rigid plastics — rinsed, dry, and loose.</li>
+      <li><strong>Compost:</strong> food scraps and uncoated paper — the stuff that rots, not the stuff that melts.</li>
+      <li><strong>Trash:</strong> small, mixed, or film plastics and broken ceramics that no stream can use.</li>
+      <li><strong>Hazardous:</strong> batteries, chemicals, paint, and e-waste — never in a bin; take them to a collection point.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Honest scope:</strong> SortSense is a general guide, not local ordinance. Recycling and compost rules vary by city — what is accepted in one place may be rejected in another. Items marked ⚠ “check local rules” are genuinely borderline. When in doubt, check your local waste authority. No city-specific rules are stated here, and no data is claimed from any official source.</p>
+  <p class="muted">SortSense — a free, static web app. No account, no tracking, no data leaves your browser. Quiz scores and recently viewed items are stored only in your browser's local storage.</p>
+</footer>
+
+<!-- Item detail modal -->
+<div id="modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <button id="modal-close" class="modal-close" aria-label="Close">✕</button>
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
